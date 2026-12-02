@@ -343,6 +343,7 @@ footer a:hover{color:#34d399}
       </div>
       <form id="lead-form" action="https://formsubmit.co/quickship.freelance@gmail.com" method="post" novalidate>
         <input type="hidden" name="_subject" value="New lead from QuickShip site">
+        <input type="hidden" name="_url" value="https://quickship-studio.vercel.app">
         <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
         <div><label for="name">Your name</label><input id="name" name="name" placeholder="Alex" required></div>
         <div><label for="email">Your email</label><input id="email" name="email" type="email" placeholder="alex@company.com" required></div>
@@ -402,6 +403,7 @@ footer a:hover{color:#34d399}
         email: email,
         message: message,
         _subject: "New lead from QuickShip site",
+        _url: location.href,
         _captcha: "false"
       })
     })
