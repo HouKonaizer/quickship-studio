@@ -2,7 +2,7 @@
 
 A ready-to-show portfolio for small paid tasks: **one deployable landing page** and **two runnable Python demos** with tests. Everything is self-contained and uses no third-party packages.
 
-> Contact email is `quickship.freelance@gmail.com` in `landing/index.html` and `scripts/page_extractor.py`. Before sending links to clients, replace the placeholder work descriptions with your own repository / live-demo URLs.
+> Live demo: https://quickship-studio.vercel.app · Repository: https://github.com/HouKonaizer/quickship-studio · Contact: `quickship.freelance@gmail.com`.
 
 ## Contents
 
@@ -66,6 +66,6 @@ Scraped data note: only parse pages you own or sites that permit it; keep the bu
 
 - [x] Contact email `quickship.freelance@gmail.com` in `landing/index.html` (two links + one JS constant)
 - [x] Contact email `quickship.freelance@gmail.com` in `scripts/page_extractor.py` (`USER_AGENT`)
-- [ ] "Selected work" descriptions and bench markup in the landing page — add your real GitHub / deployed links
+- [x] "Selected work" cards link to the live demo and to both scripts in the repository
 - [ ] Studio name `QuickShip` if you want your own brand
 - [ ] Payment links in `PITCH.md` (invoice platform / USDT wallet)

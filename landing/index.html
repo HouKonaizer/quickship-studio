@@ -111,6 +111,7 @@ h2{font-size:clamp(28px,3.7vw,40px);line-height:1.18;letter-spacing:-.035em;marg
 .thumb.c{background:linear-gradient(135deg,#fdf1df,#f7dcb6);color:#8a5a17}
 .work .tile h3{margin-bottom:6px}
 .work .tile .tag{margin-top:auto}
+.work .tile .open{display:block;margin-top:12px;font-size:13px;font-weight:700;color:var(--accent)}
 .price-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;align-items:stretch}
 .plan{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:28px;display:flex;flex-direction:column}
 .plan.hot{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent) inset}
@@ -259,24 +260,27 @@ footer a:hover{color:#34d399}
       <p>These are working demos you can open and test — not screenshots.</p>
     </div>
     <div class="grid work">
-      <article class="tile">
+      <a class="tile" href="https://github.com/HouKonaizer/quickship-studio/blob/main/scripts/csv_cleaner.py" target="_blank" rel="noopener noreferrer">
         <div class="thumb a">CSV CLEANER / CLI</div>
         <h3>Dirty CSV → clean export</h3>
         <p>Deduplicates, normalizes headers and emails, writes a rejection file plus a JSON report. Standard library only.</p>
         <span class="tag">Python · CLI · tests</span>
-      </article>
-      <article class="tile">
+        <span class="open">View source →</span>
+      </a>
+      <a class="tile" href="https://github.com/HouKonaizer/quickship-studio/blob/main/scripts/page_extractor.py" target="_blank" rel="noopener noreferrer">
         <div class="thumb b">PAGE EXTRACTOR / CLI</div>
         <h3>Listing page → structured CSV</h3>
         <p>Extracts fields from a real HTML page with a simple selector syntax, resolves relative links, honours robots.txt.</p>
         <span class="tag">Python · HTML · CSV</span>
-      </article>
-      <article class="tile">
+        <span class="open">View source →</span>
+      </a>
+      <a class="tile" href="https://quickship-studio.vercel.app" target="_blank" rel="noopener noreferrer">
         <div class="thumb c">THIS PAGE / LIVE DEMO</div>
         <h3>Fast landing page</h3>
         <p>One self-contained HTML file, responsive layout, works offline, deploys by drag-and-drop in under a minute.</p>
         <span class="tag">HTML · CSS · zero deps</span>
-      </article>
+        <span class="open">Open live demo →</span>
+      </a>
     </div>
   </div>
 </section>
