@@ -14,6 +14,8 @@ A ready-to-show portfolio for small paid tasks: **one deployable landing page** 
 | `scripts/fixtures/` | Sample inputs so both scripts run offline. |
 | `scripts/tests/` | pytest suite (20 tests) covering both scripts and the CLIs. |
 | `PITCH.md` | Short English offer + reply templates for Reddit / email. |
+| `OUTREACH.md` | Daily routine, three ready replies, own-post template and follow-up. |
+| `lead-tracker.csv` | Empty tracker: date, source, post, reply time, service, price, status. |
 
 ## Quick start
 
