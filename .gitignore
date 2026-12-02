@@ -1,0 +1,8 @@
+__pycache__/
+.pytest_cache/
+*.py[cod]
+clean.csv
+rejects.csv
+report.json
+items.csv
+.vercel/
