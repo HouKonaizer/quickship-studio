@@ -1,0 +1,8 @@
+Full Name,Email , Company,Phone
+Alice Brown,  ALICE@Example.com  ,Northwind, +1 (415) 555-0101
+Bob Smith,bob@example.com,Acme Inc,+1 415 555 0102
+Carol White,  BOB@example.com  ,Globex,+1 415 555 0103
+Bad Row,not-an-email,Initech,+1 415 555 0104
+Dave Jones, dave@example.com ,Umbrella,+1 415 555 0105
+Empty Mail,,Soylent,+1 415 555 0106
+Eve Adams, eve@example.com,Stark,+1 415 555 0107

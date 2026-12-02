@@ -1,0 +1,388 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QuickShip Studio — landing pages &amp; Python automation, delivered in days</title>
+<meta name="description" content="Small agency? Startup? I build clean landing pages, MVPs and Python automations in 1–3 days at a fixed price. See the work, then send one email.">
+<meta name="theme-color" content="#0b1220">
+<meta property="og:title" content="QuickShip Studio — ship your idea by Monday">
+<meta property="og:description" content="Fixed-price landing pages, MVPs and Python automation. 1–3 day turnaround.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230b1220'/%3E%3Cpath d='M18 44V20l28 24V20' fill='none' stroke='%2334d399' stroke-width='7' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<style>
+:root{
+  --ink:#0b1220; --ink-2:#1b263b; --muted:#5b6875; --line:#e5e9ee;
+  --bg:#f7f9fb; --white:#fff; --accent:#0f9f76; --accent-soft:#e6f7f1;
+  --radius:16px; --shadow:0 18px 50px rgba(11,18,32,.09);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  color:var(--ink);background:var(--bg);line-height:1.6;-webkit-font-smoothing:antialiased}
+img,svg{max-width:100%}
+a{color:inherit;text-decoration:none}
+button,input,textarea{font:inherit}
+:focus-visible{outline:3px solid #34d399;outline-offset:3px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 22px}
+.skip{position:absolute;left:-999px;top:0;background:var(--ink);color:#fff;padding:10px 16px;z-index:20}
+.skip:focus{left:10px;top:10px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;
+  padding:0 22px;border-radius:10px;border:1px solid transparent;font-weight:700;font-size:15px;
+  cursor:pointer;transition:transform .15s ease,background .15s ease,color .15s ease}
+.btn:hover{transform:translateY(-2px)}
+.btn-primary{background:var(--accent);color:#fff}
+.btn-primary:hover{background:#0b8564}
+.btn-ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.35)}
+.btn-ghost:hover{background:rgba(255,255,255,.08)}
+.btn-dark{background:var(--ink);color:#fff}
+.btn-dark:hover{background:var(--ink-2)}
+
+/* header */
+header{position:sticky;top:0;z-index:10;background:rgba(247,249,251,.92);
+  backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:68px;gap:20px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:-.03em;font-size:18px}
+.logo .mark{display:grid;place-items:center;width:34px;height:34px;border-radius:9px;
+  background:var(--ink);color:#34d399;font-weight:800;font-size:18px}
+nav{display:flex;align-items:center;gap:26px;font-size:14px;font-weight:600;color:#3d4956}
+nav a:hover{color:var(--accent)}
+header .btn{min-height:38px;padding:0 16px;font-size:13px}
+
+/* hero */
+.hero{background:radial-gradient(900px 420px at 85% -10%,#17344a 0%,transparent 60%),var(--ink);
+  color:#fff;padding:78px 0 88px;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:1.08fr .92fr;gap:56px;align-items:center}
+.badge{display:inline-flex;align-items:center;gap:8px;padding:7px 13px;border-radius:999px;
+  background:rgba(52,211,153,.12);border:1px solid rgba(52,211,153,.3);
+  color:#6ee7b7;font-size:12px;font-weight:700;letter-spacing:.02em;text-transform:uppercase}
+.dot{width:7px;height:7px;border-radius:50%;background:#34d399;box-shadow:0 0 0 4px rgba(52,211,153,.16)}
+h1{font-size:clamp(36px,5.2vw,60px);line-height:1.07;letter-spacing:-.045em;margin:20px 0 18px}
+h1 em{font-style:normal;color:#34d399}
+.lead{font-size:18px;color:#b9c6d1;max-width:560px}
+.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.proof{display:flex;flex-wrap:wrap;gap:26px;margin-top:38px;padding-top:24px;
+  border-top:1px solid rgba(255,255,255,.13)}
+.proof div b{display:block;font-size:20px;letter-spacing:-.02em}
+.proof div span{font-size:12px;color:#93a4b3}
+.card{background:#fff;color:var(--ink);border-radius:20px;padding:26px;box-shadow:0 30px 80px rgba(0,0,0,.35)}
+.card-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px;
+  font-size:12px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.08em}
+.card-top .dots{display:flex;gap:5px}
+.card-top .dots i{width:9px;height:9px;border-radius:50%;background:#d6dde3}
+.card-top .dots i:first-child{background:#34d399}
+pre{background:var(--ink);color:#dbe7ee;border-radius:12px;padding:18px;overflow:auto;
+  font:13px/1.7 ui-monospace,SFMono-Regular,Consolas,monospace}
+pre .k{color:#6ee7b7}pre .s{color:#fcd34d}pre .c{color:#7f96a8}
+.checks{list-style:none;margin-top:18px;display:grid;gap:9px;font-size:14px}
+.checks li{display:flex;gap:10px;align-items:center}
+.checks li::before{content:"✓";display:grid;place-items:center;width:20px;height:20px;flex:none;
+  border-radius:50%;background:var(--accent-soft);color:var(--accent);font-weight:800;font-size:12px}
+
+/* sections */
+section{padding:78px 0}
+.sec-head{max-width:660px;margin:0 auto 40px;text-align:center}
+.kicker{color:var(--accent);font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase}
+h2{font-size:clamp(28px,3.7vw,40px);line-height:1.18;letter-spacing:-.035em;margin:10px 0 12px}
+.sec-head p{color:var(--muted);font-size:17px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.tile{background:var(--white);border:1px solid var(--line);border-radius:var(--radius);padding:28px;
+  transition:transform .18s ease,box-shadow .18s ease}
+.tile:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+.tile .ic{width:44px;height:44px;border-radius:12px;background:var(--accent-soft);
+  display:grid;place-items:center;font-size:21px;margin-bottom:18px}
+.tile h3{font-size:19px;letter-spacing:-.02em;margin-bottom:8px}
+.tile p{color:var(--muted);font-size:14px}
+.tile .tag{display:inline-block;margin-top:18px;padding:5px 10px;border-radius:999px;
+  background:#f1f4f7;font-size:12px;font-weight:700;color:#475569}
+.two{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;counter-reset:s}
+.step{counter-increment:s;position:relative;padding-top:42px;font-size:14px;color:var(--muted)}
+.step::before{content:counter(s);position:absolute;top:0;left:0;display:grid;place-items:center;
+  width:30px;height:30px;border-radius:9px;background:var(--ink);color:#34d399;font-weight:800;font-size:14px}
+.step::after{content:"";position:absolute;top:15px;left:40px;right:-14px;height:1px;background:var(--line)}
+.step:last-child::after{display:none}
+.step b{display:block;color:var(--ink);font-size:16px;margin-bottom:4px}
+.work .tile{display:flex;flex-direction:column}
+.work .thumb{height:120px;border-radius:10px;margin-bottom:18px;display:grid;place-items:center;
+  font:700 13px/1 ui-monospace,Consolas,monospace;letter-spacing:.06em}
+.thumb.a{background:linear-gradient(135deg,#e6f7f1,#c9ecdf);color:#0b6b50}
+.thumb.b{background:linear-gradient(135deg,#e8eefb,#cfdcf7);color:#294a8a}
+.thumb.c{background:linear-gradient(135deg,#fdf1df,#f7dcb6);color:#8a5a17}
+.work .tile h3{margin-bottom:6px}
+.work .tile .tag{margin-top:auto}
+.price-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;align-items:stretch}
+.plan{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:28px;display:flex;flex-direction:column}
+.plan.hot{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent) inset}
+.plan .pname{font-weight:800;font-size:15px}
+.plan .amount{font-size:34px;font-weight:800;letter-spacing:-.04em;margin:10px 0 4px}
+.plan .amount small{font-size:14px;font-weight:600;color:var(--muted)}
+.plan p{color:var(--muted);font-size:14px;flex:1}
+.plan ul{list-style:none;margin:18px 0 24px;display:grid;gap:8px;font-size:14px}
+.plan li::before{content:"→ ";color:var(--accent);font-weight:800}
+.plan .btn{width:100%}
+.faq{max-width:760px;margin:0 auto;display:grid;gap:12px}
+details{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px 20px}
+summary{cursor:pointer;font-weight:700;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";float:right;color:var(--accent);font-size:20px;line-height:1}
+details[open] summary::after{content:"−"}
+details p{color:var(--muted);font-size:14px;margin-top:12px}
+.cta-box{background:radial-gradient(500px 250px at 90% 0%,#17344a,transparent 70%),var(--ink);
+  color:#fff;border-radius:24px;padding:46px;display:grid;grid-template-columns:1fr 1fr;gap:44px;align-items:center}
+.cta-box h2{margin-bottom:10px}
+.cta-box p{color:#b9c6d1}
+form{display:grid;gap:12px}
+form label{font-size:12px;font-weight:700;color:#9fb0bd;display:block;margin-bottom:5px}
+input,textarea{width:100%;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.18);
+  border-radius:10px;padding:12px 14px;color:#fff;font-size:14px}
+input::placeholder,textarea::placeholder{color:#8193a1}
+input:focus,textarea:focus{border-color:#34d399;outline:none}
+textarea{min-height:96px;resize:vertical}
+.form-note{font-size:12px;color:#93a4b3}
+.form-error{color:#fca5a5;font-size:13px;min-height:20px}
+footer{background:var(--ink);color:#93a4b3;padding:28px 0;font-size:13px}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+footer a:hover{color:#34d399}
+@media(max-width:900px){
+  .hero .wrap,.cta-box{grid-template-columns:1fr;gap:32px}
+  .grid,.price-grid{grid-template-columns:1fr 1fr}
+  .steps{grid-template-columns:1fr 1fr;gap:26px}
+  .step::after{display:none}
+  nav{display:none}
+}
+@media(max-width:600px){
+  section{padding:58px 0}.hero{padding:58px 0 66px}
+  .grid,.price-grid,.steps{grid-template-columns:1fr}
+  .cta-box{padding:28px}
+  .proof{gap:18px}
+}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header>
+  <div class="wrap">
+    <a class="logo" href="#main"><span class="mark">Q</span>QuickShip</a>
+    <nav aria-label="Main navigation">
+      <a href="#services">Services</a><a href="#work">Work</a>
+      <a href="#pricing">Pricing</a><a href="#faq">FAQ</a>
+    </nav>
+    <a class="btn btn-dark" href="#contact">Get a quote</a>
+  </div>
+</header>
+
+<main id="main">
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <span class="badge"><span class="dot"></span>Booking 2 quick tasks this week</span>
+      <h1>Your idea, <em>shipped by Monday.</em></h1>
+      <p class="lead">I build the small but important things — a clean landing page, a working MVP, a Python script that kills a manual job. Fixed price, clear scope, 1–3 days.</p>
+      <div class="actions">
+        <a class="btn btn-primary" href="#contact">Start a project →</a>
+        <a class="btn btn-ghost" href="#work">See the work</a>
+      </div>
+      <div class="proof">
+        <div><b>1–3 days</b><span>typical delivery</span></div>
+        <div><b>Fixed price</b><span>no hourly surprises</span></div>
+        <div><b>1 revision</b><span>included in every package</span></div>
+      </div>
+    </div>
+    <div class="card" aria-label="Example delivery package">
+      <div class="card-top"><span>delivery / quick-task</span><span class="dots"><i></i><i></i><i></i></span></div>
+      <pre><span class="c"># what you get</span>
+<span class="k">scope</span>   = <span class="s">"one useful thing, done well"</span>
+<span class="k">output</span>  = <span class="s">"live URL + repo + short guide"</span>
+<span class="k">payment</span> = <span class="s">"invoice or USDT"</span>
+<span class="k">status</span>  = <span class="s">"ready for review"</span></pre>
+      <ul class="checks">
+        <li>Responsive on phone, tablet and desktop</li>
+        <li>Source code handed over, no lock-in</li>
+        <li>One free revision round after delivery</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="services">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="kicker">What I do</span>
+      <h2>Three things, done fast</h2>
+      <p>Narrow scope is the secret: small deliverables, predictable timeline, no endless meetings.</p>
+    </div>
+    <div class="grid">
+      <article class="tile">
+        <div class="ic">⚙</div>
+        <h3>Python automation &amp; parsing</h3>
+        <p>Scrape a public page, clean a messy CSV, connect two services through an API. You get a ready-to-run script plus a short setup guide.</p>
+        <span class="tag">$50–150 / script</span>
+      </article>
+      <article class="tile">
+        <div class="ic">◈</div>
+        <h3>Landing pages &amp; MVPs</h3>
+        <p>A fast, responsive one-pager or a small product to test your hypothesis over a weekend — deployed to Vercel or Netlify, ready to share.</p>
+        <span class="tag">$100–250 / build</span>
+      </article>
+      <article class="tile">
+        <div class="ic">◎</div>
+        <h3>Research &amp; localization</h3>
+        <p>Competitor data in a structured table, docs and UI adapted to English or Russian with terminology kept intact. Clear output, no walls of text.</p>
+        <span class="tag">$40–100 / task</span>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="two" id="process">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="kicker">How it works</span>
+      <h2>From email to delivery in four steps</h2>
+    </div>
+    <div class="steps">
+      <div class="step"><b>1. You send the task</b>One message with the goal, examples and deadline.</div>
+      <div class="step"><b>2. I confirm scope</b>Price, deliverables and date — in writing, same day.</div>
+      <div class="step"><b>3. I build</b>You see progress and get a preview link before final handover.</div>
+      <div class="step"><b>4. You receive everything</b>Live link, source files, short guide. One revision included.</div>
+    </div>
+  </div>
+</section>
+
+<section id="work">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="kicker">Selected work</span>
+      <h2>Real, runnable examples</h2>
+      <p>These are working demos you can open and test — not screenshots.</p>
+    </div>
+    <div class="grid work">
+      <article class="tile">
+        <div class="thumb a">CSV CLEANER / CLI</div>
+        <h3>Dirty CSV → clean export</h3>
+        <p>Deduplicates, normalizes headers and emails, writes a rejection file plus a JSON report. Standard library only.</p>
+        <span class="tag">Python · CLI · tests</span>
+      </article>
+      <article class="tile">
+        <div class="thumb b">PAGE EXTRACTOR / CLI</div>
+        <h3>Listing page → structured CSV</h3>
+        <p>Extracts fields from a real HTML page with a simple selector syntax, resolves relative links, honours robots.txt.</p>
+        <span class="tag">Python · HTML · CSV</span>
+      </article>
+      <article class="tile">
+        <div class="thumb c">THIS PAGE / LIVE DEMO</div>
+        <h3>Fast landing page</h3>
+        <p>One self-contained HTML file, responsive layout, works offline, deploys by drag-and-drop in under a minute.</p>
+        <span class="tag">HTML · CSS · zero deps</span>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="two" id="pricing">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="kicker">Pricing</span>
+      <h2>Simple prices, no time tracking</h2>
+      <p>You pay for a result, not for hours. Price is fixed after a 5-minute scope call or one email thread.</p>
+    </div>
+    <div class="price-grid">
+      <div class="plan">
+        <div class="pname">Quick fix</div>
+        <div class="amount">$40–100 <small>/ task</small></div>
+        <p>Localization, research tables, small data cleanup, docs adaptation.</p>
+        <ul><li>1 deliverable</li><li>Plain CSV / Markdown / doc</li><li>1 revision round</li></ul>
+        <a class="btn btn-dark" href="#contact">Ask about a task</a>
+      </div>
+      <div class="plan hot">
+        <div class="pname">Automation</div>
+        <div class="amount">$50–150 <small>/ script</small></div>
+        <p>Parsing, CSV cleanup, API glue — a script you can actually run the next morning.</p>
+        <ul><li>Working script + README</li><li>Example input &amp; output</li><li>1 revision round</li></ul>
+        <a class="btn btn-primary" href="#contact">Send the task</a>
+      </div>
+      <div class="plan">
+        <div class="pname">Landing / MVP</div>
+        <div class="amount">$100–250 <small>/ build</small></div>
+        <p>A responsive one-pager or a small MVP deployed to Vercel / Netlify in 1–2 days.</p>
+        <ul><li>Live URL + source code</li><li>Mobile-first layout</li><li>1 revision round</li></ul>
+        <a class="btn btn-dark" href="#contact">Start a build</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="wrap">
+    <div class="sec-head"><span class="kicker">FAQ</span><h2>Before you write</h2></div>
+    <div class="faq">
+      <details><summary>How do I pay you?</summary><p>An invoice paid by Visa/Mastercard through a freelancer platform, or USDT if that is more convenient. I will send a payment link with the scope confirmation.</p></details>
+      <details><summary>How fast can you start?</summary><p>Usually the same day. Small tasks are delivered in 1–3 days; I take only 1–2 tasks at a time so the deadline is real.</p></details>
+      <details><summary>Do I own the code?</summary><p>Yes. You receive the source files and a short guide. No subscriptions, no vendor lock-in.</p></details>
+      <details><summary>What do you need from me?</summary><p>A short description of the outcome, an example of what you like, and the data or access needed to test it. That is enough to quote.</p></details>
+      <details><summary>What if the result is not what I expected?</summary><p>We agree on the scope in writing first. One revision round is included, so small changes are free and quick.</p></details>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="cta-box" id="contact">
+      <div>
+        <span class="kicker" style="color:#6ee7b7">Say hello</span>
+        <h2>Tell me what you need done.</h2>
+        <p>One short email is enough: the goal, your deadline, and an example if you have one. I will reply with a fixed price and a date.</p>
+        <p style="margin-top:18px">Prefer email? <a href="mailto:quickship.freelance@gmail.com" data-email-link style="color:#6ee7b7;font-weight:700">quickship.freelance@gmail.com</a></p>
+      </div>
+      <form id="lead-form" novalidate>
+        <div><label for="name">Your name</label><input id="name" name="name" placeholder="Alex" required></div>
+        <div><label for="email">Your email</label><input id="email" name="email" type="email" placeholder="alex@company.com" required></div>
+        <div><label for="message">What do you need?</label><textarea id="message" name="message" placeholder="Need a landing page for a small SaaS, deadline Friday..." required></textarea></div>
+        <div class="form-error" id="form-error" role="alert"></div>
+        <button class="btn btn-primary" type="submit">Open email draft →</button>
+        <div class="form-note">Opens your mail app with the details filled in. No data is stored on this site.</div>
+      </form>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© <span id="year">2026</span> QuickShip Studio — small tasks, shipped properly.</span>
+    <span><a href="mailto:quickship.freelance@gmail.com" data-email-link>Email</a> · <a href="#services">Services</a> · <a href="#pricing">Pricing</a></span>
+  </div>
+</footer>
+<script>
+  // REPLACE before sharing: your real inbox and your public repo / live demo URLs.
+  var CONTACT_EMAIL = "quickship.freelance@gmail.com";
+  document.getElementById("year").textContent = new Date().getFullYear();
+  document.querySelectorAll("[data-email-link]").forEach(function (a) {
+    a.href = "mailto:" + CONTACT_EMAIL;
+    a.textContent = CONTACT_EMAIL;
+  });
+  var form = document.getElementById("lead-form");
+  var error = document.getElementById("form-error");
+  form.addEventListener("submit", function (event) {
+    event.preventDefault();
+    var name = document.getElementById("name").value.trim();
+    var email = document.getElementById("email").value.trim();
+    var message = document.getElementById("message").value.trim();
+    if (!name || !email || !message) {
+      error.textContent = "Please fill in all three fields.";
+      return;
+    }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      error.textContent = "That email address does not look right.";
+      return;
+    }
+    error.textContent = "";
+    var subject = encodeURIComponent("Quick task: " + message.slice(0, 60));
+    var body = encodeURIComponent("Name: " + name + "\nEmail: " + email + "\n\nTask:\n" + message);
+    window.location.href = "mailto:" + CONTACT_EMAIL + "?subject=" + subject + "&body=" + body;
+  });
+</script>
+</body>
+</html>
