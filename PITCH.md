@@ -18,7 +18,7 @@ Every order includes one revision round.
 - Address: `UQCeyz95O28BwGg5t75hpnFWdOncvcKz9jRQzTW4oW3tpeHY`
 - No memo or tag needed. Send exactly USDT on TON.
 - If your exchange cannot send on TON, tell me and I will provide a TRC-20 address.
-- Please do not send from MEXC — my wallet flags those transfers and they may be held for review.
+- Please do not send from MEXC or other sanctioned exchanges — my wallet flags those transfers and they may be held for review.
 
 ## Reply to a "looking for a freelancer" post
 
