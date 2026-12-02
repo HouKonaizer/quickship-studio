@@ -58,7 +58,7 @@ python page_extractor.py --url "https://example.com/items?page={page}" --pages 3
 
 1. Send the live landing URL as the example of a fast, clean build.
 2. Show `csv_cleaner.py` / `page_extractor.py` output files as proof the script actually runs, not just a screenshot.
-3. Quote a fixed price from `PITCH.md`, confirm scope in one message, then send the payment link.
+3. Quote a fixed price from `PITCH.md`, confirm scope in one message, then send the USDT address and network.
 
 Scraped data note: only parse pages you own or sites that permit it; keep the built-in delay and `robots.txt` check. For private or authenticated data, ask for an export instead.
 
@@ -68,4 +68,4 @@ Scraped data note: only parse pages you own or sites that permit it; keep the bu
 - [x] Contact email `quickship.freelance@gmail.com` in `scripts/page_extractor.py` (`USER_AGENT`)
 - [x] "Selected work" cards link to the live demo and to both scripts in the repository
 - [ ] Studio name `QuickShip` if you want your own brand
-- [ ] Payment links in `PITCH.md` (invoice platform / USDT wallet)
+- [ ] Create a USDT wallet (TRC-20) and keep the deposit address + P2P withdrawal route to a Russian card ready
