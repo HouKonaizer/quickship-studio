@@ -411,7 +411,10 @@ footer a:hover{color:#34d399}
         if (!response.ok) throw new Error("HTTP " + response.status);
         return response.json();
       })
-      .then(function () {
+      .then(function (data) {
+        if (data.success === false || data.success === "false") {
+          throw new Error(data.message || "Form was rejected");
+        }
         setStatus("Thanks — your message is on its way. I'll reply shortly.", true);
         form.reset();
       })
