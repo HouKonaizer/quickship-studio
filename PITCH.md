@@ -14,7 +14,7 @@ Every order includes one revision round. Payment: invoice by Visa/Mastercard via
 
 ## Reply to a "looking for a freelancer" post
 
-> Hi — I can do this for a fixed **$50–150** (script) or **$100–250** (landing page), with delivery in **1–3 days**. I build exactly this kind of thing: [live demo link] and [GitHub link] are working examples (a responsive landing page and two Python CLI tools with tests). I'd need: (1) the outcome you want, (2) an example you like, (3) the data/access needed to test it. I can start today and send a preview within **1–2 days**. How would you like to pay — invoice or USDT?
+> Hi — I can do this for a fixed **$50–150** (script) or **$100–250** (landing page), with delivery in **1–3 days**. I build exactly this kind of thing: [live demo link] and https://github.com/HouKonaizer/quickship-studio are working examples (a responsive landing page and two Python CLI tools with tests). I'd need: (1) the outcome you want, (2) an example you like, (3) the data/access needed to test it. I can start today and send a preview within **1–2 days**. How would you like to pay — invoice or USDT?
 
 ## Short email
 
@@ -22,7 +22,7 @@ Every order includes one revision round. Payment: invoice by Visa/Mastercard via
 >
 > Thanks for the task. My price is **$50–150 for a script / $100–250 for a landing page** for: **SCOPE**. Delivery: **within 1–3 days**, one revision included.
 >
-> Examples of my work: [landing demo] · [GitHub repo].
+> Examples of my work: [landing demo] · https://github.com/HouKonaizer/quickship-studio.
 >
 > To start, I need DATA/ACCESS. I can send an invoice (Visa/Mastercard) or accept USDT — whichever is easier for you.
 >
