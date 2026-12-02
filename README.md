@@ -68,4 +68,4 @@ Scraped data note: only parse pages you own or sites that permit it; keep the bu
 - [x] Contact email `quickship.freelance@gmail.com` in `scripts/page_extractor.py` (`USER_AGENT`)
 - [x] "Selected work" cards link to the live demo and to both scripts in the repository
 - [ ] Studio name `QuickShip` if you want your own brand
-- [ ] Create a USDT wallet (TRC-20) and keep the deposit address + P2P withdrawal route to a Russian card ready
+- [ ] In Walt (ex-Telegram Wallet): Deposit → Crypto Deposit → USDT → TON; copy the address and keep the P2P route to a Russian card ready (TRC-20 address is different!)

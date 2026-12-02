@@ -10,7 +10,7 @@
 | Landing page or small MVP on HTML/CSS or React | **$100–250** | Live URL (Vercel/Netlify), responsive layout, source code |
 | Localization, competitor research, structured tables | **$40–100** | CSV/Markdown deliverable, terminology preserved |
 
-Every order includes one revision round. Payment: USDT only (TRC-20 recommended). I send the wallet address and network with the scope confirmation.
+Every order includes one revision round. Payment: USDT only (TON preferred, TRC-20 possible). I send the wallet address and network with the scope confirmation.
 
 ## Reply to a "looking for a freelancer" post
 
