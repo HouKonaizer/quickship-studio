@@ -48,7 +48,8 @@ python page_extractor.py --url "https://example.com/items?page={page}" --pages 3
 ## Landing page
 
 - Single HTML file: no JS framework, no CDN, no fonts to load. Opens offline; a client sees the page instantly.
-- The contact form opens a prefilled email draft via `mailto:` — no backend, no data storage.
+- The contact form posts through `https://formsubmit.co/ajax/<your inbox>` and delivers messages straight to the inbox; no backend and no data storage on the site. The email links in the page still use `mailto:` as a fallback.
+- FormSubmit needs one-time activation: after the first submission, open the confirmation email sent to `quickship.freelance@gmail.com` and confirm the address. Until then, submissions will not arrive.
 - Replaceable contact email is defined once: `CONTACT_EMAIL` near the bottom of `landing/index.html`.
 - Accessibility basics included: semantic sections, skip link, focus styles, reduced-motion support.
 

@@ -142,6 +142,7 @@ input:focus,textarea:focus{border-color:#34d399;outline:none}
 textarea{min-height:96px;resize:vertical}
 .form-note{font-size:12px;color:#93a4b3}
 .form-error{color:#fca5a5;font-size:13px;min-height:20px}
+.form-error.ok{color:#6ee7b7}
 footer{background:var(--ink);color:#93a4b3;padding:28px 0;font-size:13px}
 footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 footer a:hover{color:#34d399}
@@ -340,13 +341,15 @@ footer a:hover{color:#34d399}
         <p>One short email is enough: the goal, your deadline, and an example if you have one. I will reply with a fixed price and a date.</p>
         <p style="margin-top:18px">Prefer email? <a href="mailto:quickship.freelance@gmail.com" data-email-link style="color:#6ee7b7;font-weight:700">quickship.freelance@gmail.com</a></p>
       </div>
-      <form id="lead-form" action="mailto:quickship.freelance@gmail.com" enctype="text/plain" method="post" novalidate>
+      <form id="lead-form" action="https://formsubmit.co/quickship.freelance@gmail.com" method="post" novalidate>
+        <input type="hidden" name="_subject" value="New lead from QuickShip site">
+        <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
         <div><label for="name">Your name</label><input id="name" name="name" placeholder="Alex" required></div>
         <div><label for="email">Your email</label><input id="email" name="email" type="email" placeholder="alex@company.com" required></div>
         <div><label for="message">What do you need?</label><textarea id="message" name="message" placeholder="Need a landing page for a small SaaS, deadline Friday..." required></textarea></div>
         <div class="form-error" id="form-error" role="alert"></div>
-        <button class="btn btn-primary" type="submit">Open email draft →</button>
-        <div class="form-note">Opens your mail app with the details filled in. No data is stored on this site.</div>
+        <button class="btn btn-primary" type="submit">Send message →</button>
+        <div class="form-note">Sends via FormSubmit to my inbox. No data is stored on this site.</div>
       </form>
     </div>
   </div>
@@ -360,32 +363,62 @@ footer a:hover{color:#34d399}
   </div>
 </footer>
 <script>
-  // REPLACE before sharing: your real inbox and your public repo / live demo URLs.
   var CONTACT_EMAIL = "quickship.freelance@gmail.com";
+  var FORM_ENDPOINT = "https://formsubmit.co/ajax/" + CONTACT_EMAIL;
   document.getElementById("year").textContent = new Date().getFullYear();
   document.querySelectorAll("[data-email-link]").forEach(function (a) {
     a.href = "mailto:" + CONTACT_EMAIL;
     a.textContent = CONTACT_EMAIL;
   });
   var form = document.getElementById("lead-form");
-  var error = document.getElementById("form-error");
+  var statusEl = document.getElementById("form-error");
+  var button = form.querySelector("button[type=submit]");
+  var honey = form.querySelector('[name="_honey"]');
+  function setStatus(text, ok) {
+    statusEl.textContent = text;
+    statusEl.classList.toggle("ok", !!ok);
+  }
   form.addEventListener("submit", function (event) {
     event.preventDefault();
+    if (honey && honey.value) return; // honeypot: silent drop for bots
     var name = document.getElementById("name").value.trim();
     var email = document.getElementById("email").value.trim();
     var message = document.getElementById("message").value.trim();
     if (!name || !email || !message) {
-      error.textContent = "Please fill in all three fields.";
+      setStatus("Please fill in all three fields.");
       return;
     }
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-      error.textContent = "That email address does not look right.";
+      setStatus("That email address does not look right.");
       return;
     }
-    error.textContent = "";
-    var subject = encodeURIComponent("Quick task: " + message.slice(0, 60));
-    var body = encodeURIComponent("Name: " + name + "\nEmail: " + email + "\n\nTask:\n" + message);
-    window.location.href = "mailto:" + CONTACT_EMAIL + "?subject=" + subject + "&body=" + body;
+    setStatus("Sending...");
+    button.disabled = true;
+    fetch(FORM_ENDPOINT, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "Accept": "application/json" },
+      body: JSON.stringify({
+        name: name,
+        email: email,
+        message: message,
+        _subject: "New lead from QuickShip site",
+        _captcha: "false"
+      })
+    })
+      .then(function (response) {
+        if (!response.ok) throw new Error("HTTP " + response.status);
+        return response.json();
+      })
+      .then(function () {
+        setStatus("Thanks — your message is on its way. I'll reply shortly.", true);
+        form.reset();
+      })
+      .catch(function () {
+        setStatus("Could not send. Please email " + CONTACT_EMAIL + " directly.");
+      })
+      .finally(function () {
+        button.disabled = false;
+      });
   });
 </script>
 </body>
